@@ -34,6 +34,9 @@ public class Producto {
     @Column(name = "cantidad_stock")
     private Integer cantidadStock;
 
+    @Column(name = "image_url")
+    private String imageUrl;
+
     public Integer getIdProducto() {
         return idProducto;
     }
@@ -96,5 +99,13 @@ public class Producto {
 
     public void setIdProducto(Integer idProducto) {
         this.idProducto = idProducto;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

@@ -9,6 +9,7 @@ public class Product {
     private int stock;
     private boolean active;
     private Category category;
+    private String imageUrl;
 
     public Integer getProductId() {
         return productId;
@@ -64,5 +65,13 @@ public class Product {
 
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

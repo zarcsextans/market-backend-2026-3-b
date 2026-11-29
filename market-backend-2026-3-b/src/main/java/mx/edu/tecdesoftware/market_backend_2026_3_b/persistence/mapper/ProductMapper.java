@@ -20,6 +20,7 @@ public interface ProductMapper {
             @Mapping(source = "categoria", target = "category"),
             @Mapping(source = "idCategoria", target = "categoryId"),
             @Mapping(source = "estado", target = "active"),
+            @Mapping(source = "imageUrl", target = "imageUrl"),
     })
     Product toProduct(Producto producto);
 
