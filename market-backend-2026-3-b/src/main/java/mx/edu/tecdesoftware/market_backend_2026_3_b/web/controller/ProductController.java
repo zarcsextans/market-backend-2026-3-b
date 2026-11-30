@@ -6,7 +6,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import mx.edu.tecdesoftware.market_backend_2026_3_b.domain.Product;
-import mx.edu.tecdesoftware.market_backend_2026_3_b.domain.repository.ProductRepository;
+
 import mx.edu.tecdesoftware.market_backend_2026_3_b.domain.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -24,8 +24,7 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
-    @Autowired
-    private ProductRepository productRepository;
+
 
     @GetMapping("/all")
     @Operation(summary = "Get all products",
@@ -115,8 +114,33 @@ public class ProductController {
     @ApiResponse(responseCode = "409", description = "Product conflict (duplicate code or SKU)")
     @ApiResponse(responseCode = "500", description = "Internal server error")
     public ResponseEntity<Product> save(@RequestBody Product product) {
-        return ResponseEntity.ok(productRepository.save(product));
+        return ResponseEntity
+                .status(201)
+                .body(productService.save(product));
     }
+
+    @PutMapping("/{id}")
+    @Operation(
+            summary = "Update a product",
+            description = "Updates an existing product by its ID"
+    )
+    @ApiResponse(responseCode = "200", description = "Product updated successfully")
+    @ApiResponse(responseCode = "404", description = "Product not found")
+    @ApiResponse(responseCode = "400", description = "Invalid product data")
+    public ResponseEntity<Product> update(
+            @Parameter(
+                    description = "ID of the product to update",
+                    example = "7",
+                    required = true
+            )
+            @PathVariable("id") int productId,
+            @RequestBody Product product) {
+
+        return productService.update(productId, product)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+    
     @DeleteMapping("/{id}")
     @Operation(
             summary = "Delete a product by ID",

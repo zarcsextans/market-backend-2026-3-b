@@ -25,6 +25,19 @@ public class ProductService {
 
     public Product save(Product product) {return productRepository.save(product);}
 
+    // Actualizar un producto existente
+    public Optional<Product> update(int productId, Product product) {
+
+        if (productRepository.getProduct(productId).isEmpty()) {
+            return Optional.empty();
+        }
+
+        // Conservar el ID del producto que se está actualizando
+        product.setProductId(productId);
+
+        return Optional.of(productRepository.save(product));
+    }
+
     //verificar que existe antes de borrar
     public boolean delete(int productId) {
         if (getProduct(productId).isPresent()) {

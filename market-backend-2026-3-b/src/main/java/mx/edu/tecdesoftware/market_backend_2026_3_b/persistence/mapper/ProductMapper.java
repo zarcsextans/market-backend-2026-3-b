@@ -27,7 +27,7 @@ public interface ProductMapper {
     List<Product> toProducts(List<Producto> productos);
 
     @InheritInverseConfiguration
+    @Mapping(source = "productId", target = "idProducto")
     @Mapping(target = "codigoBarras", ignore = true)
     Producto toProducto(Product product);
-
 }
